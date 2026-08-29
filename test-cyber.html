@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skilltej Cyber Security Test</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <img class="logo" src="logo.jpg" alt="Skilltej Logo" />
+    <div class="brand purple">Cyber</div>
+    <a class="dash-btn" href="dashboard.html?app=cyber">Dashboard</a>
+    <button type="button" class="auth-btn solid logout-btn" onclick="location.href='index.html'">Logout</button>
+  </header>
+
+  <main>
+    <section class="page-title">
+      <h2>🛡️ Cyber Security Test</h2>
+      <p>Choose a domain to explore its modules and skills.</p>
+    </section>
+
+    <section class="subj-tabs" id="tabs"></section>
+
+    <section class="content-area" id="content">
+      <p class="tpl-note">Select a domain to see its modules. Template preview only.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer-copy">All rights reserved</span>
+  </footer>
+
+  <div class="pdf-overlay" id="pdf-overlay" onclick="if(event.target===this)closeSummary()">
+    <div class="pdf-page" id="pdf-page"></div>
+  </div>
+
+  <script>
+    var DATA = {
+      'Network Security': [
+        { name: 'Firewalls & IDS', subskills: [
+          { name: 'Packet Filtering', summary: 'Inspect packets against rule sets to allow or block traffic at the network edge.' },
+          { name: 'Intrusion Detection', summary: 'Detect suspicious activity using signature and anomaly-based monitoring.' }
+        ]},
+        { name: 'Secure Protocols', subskills: [
+          { name: 'TLS / HTTPS', summary: 'Protect data in transit with handshakes, certificates and encryption.' },
+          { name: 'VPNs', summary: 'Create encrypted tunnels for secure remote and site-to-site connectivity.' }
+        ]}
+      ],
+      'Ethical Hacking': [
+        { name: 'Reconnaissance', subskills: [
+          { name: 'Footprinting', summary: 'Collect public information about targets before an engagement.' },
+          { name: 'Scanning', summary: 'Map open ports, services and vulnerabilities on target systems.' }
+        ]},
+        { name: 'Exploitation', subskills: [
+          { name: 'Web App Attacks', summary: 'Exploit common flaws such as SQLi and XSS in a responsible way.' },
+          { name: 'Privilege Escalation', summary: 'Raise access levels after initial compromise using misconfigurations.' }
+        ]}
+      ],
+      'Cryptography': [
+        { name: 'Symmetric Crypto', subskills: [
+          { name: 'AES', summary: 'Encrypt data with the Advanced Encryption Standard block cipher.' },
+          { name: 'Stream Ciphers', summary: 'Understand keystream generation and XOR-based encryption like RC4.' }
+        ]},
+        { name: 'Asymmetric Crypto', subskills: [
+          { name: 'RSA', summary: 'Use key pairs and modular arithmetic for encryption and digital signatures.' },
+          { name: 'ECC', summary: 'Achieve strong security with smaller keys using elliptic curve mathematics.' }
+        ]}
+      ],
+      'Security Operations': [
+        { name: 'Monitoring', subskills: [
+          { name: 'SIEM', summary: 'Aggregate and correlate logs to spot security events in real time.' },
+          { name: 'Log Analysis', summary: 'Parse and investigate system logs for signs of compromise.' }
+        ]},
+        { name: 'Incident Response', subskills: [
+          { name: 'Containment', summary: 'Isolate affected systems to prevent lateral movement.' },
+          { name: 'Forensics', summary: 'Collect and preserve digital evidence for investigation and reporting.' }
+        ]}
+      ]
+    };
+
+    var tabs = document.getElementById('tabs');
+    Object.keys(DATA).forEach(function (subject) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'subj-btn';
+      b.textContent = subject;
+      b.onclick = function () { selectSubject(subject, this); };
+      tabs.appendChild(b);
+    });
+
+    function selectSubject(subject, btn) {
+      document.querySelectorAll('.subj-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      renderSkills(subject);
+    }
+
+    function renderSkills(subject) {
+      var html = '<div class="skills-list">';
+      DATA[subject].forEach(function (skill) {
+        html += '<div class="skill-item">';
+        html += '<button type="button" class="skill-head" onclick="toggleAcc(this)"><span>' + skill.name + '</span><span class="chev">&#9660;</span></button>';
+        html += '<div class="skill-body">';
+        skill.subskills.forEach(function (sub) {
+          html += '<div class="subskill">';
+          html += '<div class="subskill-name">' + sub.name + '</div>';
+          html += '<p class="summary">' + sub.summary + '</p>';
+          html += '<button type="button" class="summary-btn" onclick="openSummary(\'' + sub.name + '\', \'' + sub.summary + '\')">Summary</button>';
+          html += '<button type="button" class="practice-btn" onclick="togglePractice(this)">Practice Questions</button>';
+          html += '<div class="practice-questions">';
+          html += '<ul><li>' + sampleQ('Q1', sub.name) + '</li><li>' + sampleQ('Q2', sub.name) + '</li><li>' + sampleQ('Q3', sub.name) + '</li></ul>';
+          html += '</div>';
+          html += '</div>';
+        });
+        html += '</div>';
+        html += '</div>';
+      });
+      html += '</div>';
+      document.getElementById('content').innerHTML = html;
+    }
+
+    function sampleQ(tag, sub) {
+      return tag + ' concept-check for "' + sub + '" (sample question)';
+    }
+
+    function openSummary(title, summary) {
+      document.getElementById('pdf-page').innerHTML =
+        '<button type="button" class="pdf-close" onclick="closeSummary()">&times;</button>' +
+        '<div class="pdf-head"><div class="pdf-title">' + title + '</div></div>' +
+        '<p>' + summary + '</p>' +
+        '<p>This is a sample summary page presented like a PDF. In the full product, the complete module summary, worked examples and diagrams for <b>' + title + '</b> will appear here.</p>' +
+        '<h4>Key Points</h4>' +
+        '<ul><li>Understand the core idea of ' + title + '.</li><li>Practise examples step by step.</li><li>Review regularly to strengthen the concept.</li></ul>';
+      document.getElementById('pdf-overlay').classList.add('open');
+    }
+
+    function closeSummary() {
+      document.getElementById('pdf-overlay').classList.remove('open');
+    }
+
+    function toggleAcc(btn) {
+      var body = btn.nextElementSibling;
+      btn.classList.toggle('open');
+      body.classList.toggle('open');
+    }
+
+    function togglePractice(btn) {
+      btn.nextElementSibling.classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>

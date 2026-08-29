@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skilltej Applied AI Test</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <img class="logo" src="logo.jpg" alt="Skilltej Logo" />
+    <div class="brand orange">Applied AI</div>
+    <a class="dash-btn" href="dashboard.html?app=appliedai">Dashboard</a>
+    <button type="button" class="auth-btn solid logout-btn" onclick="location.href='index.html'">Logout</button>
+  </header>
+
+  <main>
+    <section class="page-title">
+      <h2>🧠 Applied AI Test</h2>
+      <p>Choose a domain to explore its modules and skills.</p>
+    </section>
+
+    <section class="subj-tabs" id="tabs"></section>
+
+    <section class="content-area" id="content">
+      <p class="tpl-note">Select a domain to see its modules. Template preview only.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer-copy">All rights reserved</span>
+  </footer>
+
+  <div class="pdf-overlay" id="pdf-overlay" onclick="if(event.target===this)closeSummary()">
+    <div class="pdf-page" id="pdf-page"></div>
+  </div>
+
+  <script>
+    var DATA = {
+      'Predictive Analytics': [
+        { name: 'Forecasting', subskills: [
+          { name: 'Time Series', summary: 'Forecast future values using ARIMA and exponential smoothing.' },
+          { name: 'Regression Models', summary: 'Predict continuous outcomes with linear and tree-based models.' }
+        ]},
+        { name: 'Quality Control', subskills: [
+          { name: 'Defect Prediction', summary: 'Predict product defects from process and machine signals.' },
+          { name: 'Anomaly Detection', summary: 'Flag unusual patterns in sensor and operations data.' }
+        ]}
+      ],
+      'AI in Manufacturing': [
+        { name: 'Smart Factories', subskills: [
+          { name: 'Digital Twins', summary: 'Simulate physical assets with live data for insight and testing.' },
+          { name: 'Predictive Maintenance', summary: 'Anticipate equipment failures from vibration and load trends.' }
+        ]},
+        { name: 'Manufacturing Oversight', subskills: [
+          { name: 'Vision QA', summary: 'Inspect products automatically with computer vision systems.' },
+          { name: 'Process Control', summary: 'Tune production parameters with closed-loop AI control.' }
+        ]}
+      ],
+      'Automation Pipelines': [
+        { name: 'Data Pipelines', subskills: [
+          { name: 'ETL & Feature Stores', summary: 'Extract, transform and load data into reusable feature sets.' },
+          { name: 'Data Quality', summary: 'Detect missing, duplicate and drifting data in the pipeline.' }
+        ]},
+        { name: 'Model Deployment', subskills: [
+          { name: 'ML APIs', summary: 'Serve trained models behind REST endpoints with versioning.' },
+          { name: 'Edge AI', summary: 'Run lightweight models on devices near the data source.' }
+        ]}
+      ],
+      'Decision Systems': [
+        { name: 'Recommenders', subskills: [
+          { name: 'Collaborative Filtering', summary: 'Suggest items based on similar users and their behaviour.' },
+          { name: 'Content-Based Models', summary: 'Recommend items by matching feature profiles.' }
+        ]},
+        { name: 'Optimization', subskills: [
+          { name: 'Scheduling', summary: 'Plan production shifts and orders to minimise cost.' },
+          { name: 'Resource Planning', summary: 'Allocate machines, people and materials efficiently.' }
+        ]}
+      ]
+    };
+
+    var tabs = document.getElementById('tabs');
+    Object.keys(DATA).forEach(function (subject) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'subj-btn';
+      b.textContent = subject;
+      b.onclick = function () { selectSubject(subject, this); };
+      tabs.appendChild(b);
+    });
+
+    function selectSubject(subject, btn) {
+      document.querySelectorAll('.subj-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      renderSkills(subject);
+    }
+
+    function renderSkills(subject) {
+      var html = '<div class="skills-list">';
+      DATA[subject].forEach(function (skill) {
+        html += '<div class="skill-item">';
+        html += '<button type="button" class="skill-head" onclick="toggleAcc(this)"><span>' + skill.name + '</span><span class="chev">&#9660;</span></button>';
+        html += '<div class="skill-body">';
+        skill.subskills.forEach(function (sub) {
+          html += '<div class="subskill">';
+          html += '<div class="subskill-name">' + sub.name + '</div>';
+          html += '<p class="summary">' + sub.summary + '</p>';
+          html += '<button type="button" class="summary-btn" onclick="openSummary(\'' + sub.name + '\', \'' + sub.summary + '\')">Summary</button>';
+          html += '<button type="button" class="practice-btn" onclick="togglePractice(this)">Practice Questions</button>';
+          html += '<div class="practice-questions">';
+          html += '<ul><li>' + sampleQ('Q1', sub.name) + '</li><li>' + sampleQ('Q2', sub.name) + '</li><li>' + sampleQ('Q3', sub.name) + '</li></ul>';
+          html += '</div>';
+          html += '</div>';
+        });
+        html += '</div>';
+        html += '</div>';
+      });
+      html += '</div>';
+      document.getElementById('content').innerHTML = html;
+    }
+
+    function sampleQ(tag, sub) {
+      return tag + ' concept-check for "' + sub + '" (sample question)';
+    }
+
+    function openSummary(title, summary) {
+      document.getElementById('pdf-page').innerHTML =
+        '<button type="button" class="pdf-close" onclick="closeSummary()">&times;</button>' +
+        '<div class="pdf-head"><div class="pdf-title">' + title + '</div></div>' +
+        '<p>' + summary + '</p>' +
+        '<p>This is a sample summary page presented like a PDF. In the full product, the complete module summary, worked examples and diagrams for <b>' + title + '</b> will appear here.</p>' +
+        '<h4>Key Points</h4>' +
+        '<ul><li>Understand the core idea of ' + title + '.</li><li>Practise examples step by step.</li><li>Review regularly to strengthen the concept.</li></ul>';
+      document.getElementById('pdf-overlay').classList.add('open');
+    }
+
+    function closeSummary() {
+      document.getElementById('pdf-overlay').classList.remove('open');
+    }
+
+    function toggleAcc(btn) {
+      var body = btn.nextElementSibling;
+      btn.classList.toggle('open');
+      body.classList.toggle('open');
+    }
+
+    function togglePractice(btn) {
+      btn.nextElementSibling.classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>

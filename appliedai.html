@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skilltej Applied AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar topbar-stack">
+    <div class="topbar-row">
+      <img class="logo" src="logo.jpg" alt="Skilltej Logo" />
+      <div class="brand orange">Applied AI</div>
+    </div>
+    <nav class="topbar-actions">
+      <a class="home-link" href="index.html">🏠</a>
+      <a class="test-btn" href="test-appliedai.html">Test</a>
+      <button type="button" class="auth-btn outline" onclick="openPopup('signup')">Sign Up</button>
+      <button type="button" class="auth-btn solid" onclick="openPopup('signin')">Sign In</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-title">
+      <h2>🧠 Skilltej Applied AI</h2>
+      <p>Deploy intelligence into real-world products and processes.</p>
+    </section>
+
+    <section class="grid">
+      <button class="card c-blue">
+        <span class="emoji">📊</span>
+        <span>Predictive Analytics</span>
+      </button>
+
+      <button class="card c-purple">
+        <span class="emoji">🏭</span>
+        <span>AI in Manufacturing</span>
+      </button>
+
+      <button class="card c-green">
+        <span class="emoji">🔁</span>
+        <span>Automation Pipelines</span>
+      </button>
+
+      <button class="card c-orange">
+        <span class="emoji">🎯</span>
+        <span>Decision Systems</span>
+      </button>
+    </section>
+  </main>
+
+<footer class="footer">
+    <span class="footer-copy">All rights reserved</span>
+  </footer>
+
+  <div class="modal-overlay" id="signin-modal">
+    <div class="modal">
+      <button type="button" class="modal-close" onclick="closeModals()">&times;</button>
+      <h2>Welcome Back</h2>
+      <p class="modal-sub">Sign in to your Skilltej account</p>
+      <form onsubmit="return false">
+        <input type="text" placeholder="Username" />
+        <input type="password" placeholder="Password" />
+        <button type="submit" class="modal-submit">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="signup-modal">
+    <div class="modal">
+      <button type="button" class="modal-close" onclick="closeModals()">&times;</button>
+      <h2>Create Account</h2>
+      <p class="modal-sub">Join Skilltej Grad</p>
+      <form onsubmit="return false">
+        <div class="form-row">
+          <input type="text" placeholder="First Name" />
+          <input type="text" placeholder="Last Name" />
+        </div>
+        <div class="form-row">
+          <input type="text" placeholder="Username" />
+          <input type="password" placeholder="Password" />
+        </div>
+        <div class="form-row">
+          <input type="text" placeholder="Course" />
+          <input type="text" placeholder="College" />
+          <input type="text" placeholder="City" />
+        </div>
+        <input type="tel" placeholder="Mobile" />
+        <input type="email" placeholder="Email" />
+        <button type="submit" class="modal-submit">Sign Up</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
